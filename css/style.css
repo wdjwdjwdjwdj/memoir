@@ -1,0 +1,327 @@
+/* ========================================
+   回忆录 · Memoir Magazine Theme
+   配色：暖白基调 + 金色点缀
+   ======================================== */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #faf8f5;
+  color: #2c2c2c;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- Navbar --- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 14px 0;
+  transition: all 0.3s;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c2c2c;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-links a {
+  font-size: 0.8rem;
+  color: #666;
+  padding: 4px 12px;
+  border-radius: 20px;
+  transition: all 0.3s;
+  letter-spacing: 1px;
+}
+
+.nav-links a:hover {
+  background: #c9a96e;
+  color: #fff;
+}
+
+/* --- Hero / 封面 --- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, #2c2c2c 0%, #4a4a4a 50%, #2c2c2c 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(201, 169, 110, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(201, 169, 110, 0.1) 0%, transparent 50%);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><circle cx="20" cy="30" r="1" fill="rgba(255,255,255,0.06)"/><circle cx="70" cy="20" r="0.8" fill="rgba(255,255,255,0.04)"/><circle cx="50" cy="70" r="1.2" fill="rgba(255,255,255,0.05)"/><circle cx="85" cy="65" r="0.6" fill="rgba(255,255,255,0.03)"/></svg>');
+  background-size: 200px 200px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 40px 24px;
+}
+
+.hero-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 6px;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.hero-subtitle {
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 4px;
+  font-weight: 300;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 3px;
+  animation: scrollHint 2s ease-in-out infinite;
+}
+
+@keyframes scrollHint {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+  50% { transform: translateX(-50%) translateY(8px); opacity: 0.8; }
+}
+
+/* --- Event Section --- */
+.event-section {
+  padding: 80px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.event-section:last-of-type {
+  border-bottom: none;
+}
+
+.event-header {
+  margin-bottom: 40px;
+  position: relative;
+  padding-left: 20px;
+  border-left: 3px solid #c9a96e;
+}
+
+.event-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: #2c2c2c;
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+
+.event-date {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #c9a96e;
+  letter-spacing: 2px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.event-desc {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.8;
+  max-width: 600px;
+}
+
+/* --- Photo Grid (lightGallery wrapper) --- */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  margin-top: 0;
+}
+
+.photo-grid a {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  aspect-ratio: 1;
+  background: #f0ede8;
+  transition: transform 0.4s ease;
+}
+
+.photo-grid a:hover {
+  transform: scale(1.02);
+}
+
+.photo-grid a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.photo-grid a:hover img {
+  transform: scale(1.08);
+}
+
+/* Featured photo - spans 2 columns */
+.photo-grid a.featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* --- Video Section --- */
+.video-wrapper {
+  margin-top: 30px;
+  background: #f0ede8;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.video-wrapper video {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+.video-label {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 0.8rem;
+  color: #c9a96e;
+  letter-spacing: 2px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* --- Section Divider --- */
+.section-divider {
+  text-align: center;
+  padding: 30px 0;
+  color: #ddd;
+  font-size: 1.5rem;
+  letter-spacing: 8px;
+}
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 50px 24px;
+  color: #999;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 10px 0;
+  }
+
+  .nav-logo {
+    font-size: 0.95rem;
+  }
+
+  .nav-links {
+    gap: 4px;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+  }
+
+  .event-section {
+    padding: 50px 0;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+
+  .photo-grid a.featured {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .event-header {
+    padding-left: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+}
