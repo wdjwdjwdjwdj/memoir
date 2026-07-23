@@ -1,0 +1,43 @@
+[
+  {
+    "id": "our-wedding",
+    "title": "我们的婚礼",
+    "date": "2024年5月",
+    "description": "最美好的一天，所有亲朋好友都在身边。",
+    "photos": [
+      { "file": "wedding-01.jpg", "caption": "交换戒指的那一刻" },
+      { "file": "wedding-02.jpg", "caption": "幸福的笑容" },
+      { "file": "wedding-03.jpg", "caption": "亲朋好友的祝福" },
+      { "file": "wedding-04.jpg", "caption": "切蛋糕" },
+      { "file": "wedding-05.jpg", "caption": "婚礼现场" }
+    ],
+    "videos": [
+      { "file": "wedding-highlight.mp4", "poster": "" }
+    ]
+  },
+  {
+    "id": "japan-travel",
+    "title": "日本之旅",
+    "date": "2024年8月",
+    "description": "第一次一起去日本，看到了最美的风景，吃了最棒的美食。",
+    "photos": [
+      { "file": "japan-01.jpg", "caption": "东京塔下" },
+      { "file": "japan-02.jpg", "caption": "富士山的清晨" },
+      { "file": "japan-03.jpg", "caption": "京都的枫叶" },
+      { "file": "japan-04.jpg", "caption": "奈良的小鹿" }
+    ],
+    "videos": []
+  },
+  {
+    "id": "daily-life",
+    "title": "日常点滴",
+    "date": "2024年-2025年",
+    "description": "生活中那些平凡又温暖的小瞬间。",
+    "photos": [
+      { "file": "daily-01.jpg", "caption": "一起做饭" },
+      { "file": "daily-02.jpg", "caption": "周末散步" },
+      { "file": "daily-03.jpg", "caption": "生日惊喜" }
+    ],
+    "videos": []
+  }
+]

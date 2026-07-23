@@ -1,0 +1,68 @@
+/* ========================================
+   回忆录 · Memoir Magazine Theme
+   ======================================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #faf8f5;
+  color: #2c2c2c;
+  line-height: 1.8;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+/* Navbar */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,248,245,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 14px 0;
+}
+.navbar .container { display: flex; justify-content: space-between; align-items: center; }
+.nav-logo { font-family: 'Noto Serif SC', serif; font-size: 1.1rem; font-weight: 600; letter-spacing: 2px; }
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav-links a { font-size: 0.8rem; color: #666; padding: 4px 12px; border-radius: 20px; transition: all 0.3s; }
+.nav-links a:hover { background: #c9a96e; color: #fff; }
+/* Hero */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(135deg, #2c2c2c 0%, #4a4a4a 50%, #2c2c2c 100%);
+  overflow: hidden;
+}
+.hero-content { position: relative; z-index: 1; padding: 40px 24px; }
+.hero-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 700; color: #fff;
+  letter-spacing: 6px; margin-bottom: 20px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.hero-subtitle { font-size: clamp(0.95rem, 2vw, 1.2rem); color: rgba(255,255,255,0.7); letter-spacing: 4px; font-weight: 300; }
+/* Event */
+.event-section { padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.event-header { margin-bottom: 40px; padding-left: 20px; border-left: 3px solid #c9a96e; }
+.event-title { font-family: 'Noto Serif SC', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 600; letter-spacing: 2px; margin-bottom: 6px; }
+.event-date { display: inline-block; font-size: 0.85rem; color: #c9a96e; letter-spacing: 2px; font-weight: 500; margin-bottom: 10px; }
+.event-desc { font-size: 0.95rem; color: #666; line-height: 1.8; max-width: 600px; }
+/* Photo Grid */
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.photo-grid a { display: block; overflow: hidden; border-radius: 4px; aspect-ratio: 1; background: #f0ede8; transition: transform 0.4s; }
+.photo-grid a:hover { transform: scale(1.02); }
+.photo-grid a img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.photo-grid a:hover img { transform: scale(1.08); }
+.photo-grid a.featured { grid-column: span 2; grid-row: span 2; }
+/* Video */
+.video-wrapper { margin-top: 30px; background: #f0ede8; border-radius: 8px; overflow: hidden; }
+.video-wrapper video { width: 100%; display: block; border-radius: 8px; }
+.video-label { display: inline-block; margin-top: 30px; font-size: 0.8rem; color: #c9a96e; letter-spacing: 2px; }
+/* Footer */
+.footer { text-align: center; padding: 50px 24px; color: #999; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.05); }
+@media (max-width: 768px) {
+  .event-section { padding: 50px 0; }
+  .photo-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .photo-grid a.featured { grid-column: span 1; grid-row: span 1; }
+}
+@media (max-width: 480px) { .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; } }
