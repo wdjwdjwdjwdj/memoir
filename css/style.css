@@ -237,6 +237,30 @@ a {
   grid-row: span 2;
 }
 
+/* 图片缺失时的占位提示（避免微信里出现裂图） */
+.photo-grid a.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0ede8;
+  color: #c2b9a8;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+.photo-grid a.ph::after {
+  content: '图片待添加';
+}
+
+/* 图片加载优化：渐入效果 */
+.photo-grid a img {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.photo-grid a img.loaded,
+.photo-grid a img[src] {
+  opacity: 1;
+}
+
 /* --- Video Section --- */
 .video-wrapper {
   margin-top: 30px;

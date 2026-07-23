@@ -1,58 +1,101 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我们的回忆录</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="2026年暑期三下乡回忆录 — 那些青春、汗水与欢笑交织的日子">
+  <meta name="theme-color" content="#1c1c1e">
+
+  <!-- Open Graph / 社交分享 -->
+  <meta property="og:title" content="我们的回忆录 — 2026三下乡">
+  <meta property="og:description" content="那些值得被记住的瞬间">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="photos/all-memories/IMG_5788.JPG">
+
+  <title>我们的回忆录 — 2026暑期三下乡</title>
 
   <!-- lightGallery CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/css/lightgallery-bundle.css">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ===== 顶部导航 ===== -->
-  <nav class="navbar">
-    <div class="container">
-      <a href="#" class="nav-logo">我们的回忆录</a>
-      <div class="nav-links" id="navLinks"></div>
-    </div>
-  </nav>
+  <!-- ===== 进度指示器 ===== -->
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- ===== 导航栏 ===== -->
+  <header class="navbar" id="navbar" role="banner">
+    <nav class="container" aria-label="页面导航">
+      <a href="#top" class="nav-logo" aria-label="回到首页">
+        <span class="nav-logo-icon" aria-hidden="true">&#x2726;</span>
+        我们的回忆录
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="切换导航菜单" aria-expanded="false">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <div class="nav-links" id="navLinks" role="navigation" aria-label="章节导航">
+        <!-- 由 JavaScript 动态渲染 -->
+      </div>
+    </nav>
+  </header>
 
   <!-- ===== 封面区 ===== -->
-  <section class="hero" id="top">
-    <div class="hero-overlay"></div>
+  <section class="hero" id="top" aria-label="封面">
+    <!-- 背景渐变层 -->
+    <div class="hero-bg" aria-hidden="true"></div>
+    <!-- 装饰粒子层 -->
+    <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+    <!-- 光晕层 -->
+    <div class="hero-glow" aria-hidden="true"></div>
+
     <div class="hero-content">
+      <p class="hero-label" aria-hidden="true">2026 &middot; 盛夏回忆</p>
       <h1 class="hero-title">我们的回忆录</h1>
       <p class="hero-subtitle">那些值得被记住的瞬间</p>
-      <div class="hero-scroll">向下翻阅</div>
+      <div class="hero-scroll" aria-hidden="true">
+        <span class="hero-scroll-text">向下翻阅</span>
+        <svg class="hero-scroll-icon" width="16" height="24" viewBox="0 0 16 24" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor" stroke-width="2"/>
+          <circle cx="8" cy="8" r="2" fill="currentColor" class="scroll-dot"/>
+        </svg>
+      </div>
     </div>
   </section>
 
-  <!-- ===== 正文：事件相册 ===== -->
-  <main class="container" id="events-container">
+  <!-- ===== 正文：回忆相册 ===== -->
+  <main class="main-content" id="events-container" role="main" aria-label="回忆相册内容">
     <!-- 由 JavaScript 动态渲染 -->
   </main>
 
+  <!-- ===== 回到顶部 ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M10 16V4M10 4L5 9M10 4L15 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
   <!-- ===== 页脚 ===== -->
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="container">
-      <p>© 2025 我们的回忆录 &mdash; 用 ❤️ 制作</p>
+      <div class="footer-divider" aria-hidden="true">&#x2726; &nbsp; &#x2726; &nbsp; &#x2726;</div>
+      <p>&copy; 2026 我们的回忆录 &mdash; 以青春之名，为岁月留痕</p>
     </div>
   </footer>
 
-  <!-- lightGallery JS -->
-  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/lightgallery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/thumbnail/lg-thumbnail.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/zoom/lg-zoom.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/video/lg-video.min.js"></script>
-
-  <!-- Custom JS -->
-  <script src="js/main.js"></script>
+  <!-- ===== 脚本 ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/lightgallery.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/thumbnail/lg-thumbnail.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/zoom/lg-zoom.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/video/lg-video.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
